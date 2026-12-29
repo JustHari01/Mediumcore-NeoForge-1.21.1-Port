@@ -17,6 +17,9 @@ public class GameRuleRegistry {
     public static GameRules.Key<GameRules.BooleanValue> createBoolean(String id, boolean defaultVal, GameRules.Category cat) {
         try {
             GameRules.Type<GameRules.BooleanValue> ruleTypeBoolean = GameRules.BooleanValue.create(defaultVal, ((server, booleanValue) -> {
+                for (var player : server.getPlayerList().getPlayers()) {
+                    com.github.alexmodguy.mediumcore.event.CommonEvents.applyRule(player, booleanValue.get());
+                }
                 Mediumcore.sendMSGToAll(server, new SyncMediumcoreGameRuleMessage(booleanValue.get()));
             }));
             GameRules.Key<GameRules.BooleanValue> rule = GameRules.register(id, cat, ruleTypeBoolean);

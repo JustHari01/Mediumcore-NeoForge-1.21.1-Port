@@ -4,6 +4,10 @@ A community port of [Alex's Mediumcore by Alexthe668](https://github.com/AlexMod
 
 Choose Mediumcore when creating a world. With default settings, death reduces maximum health by one heart, down to three hearts. Eating a golden apple or enchanted golden apple restores one lost heart, up to ten. Temporary absorption hearts are separate.
 
+## Alpha 2
+
+Turning off mediumcoreMode removes this mod's maximum health adjustments immediately. Turning it back on restores the saved penalty. The same rule applies when joining a world. The integrated client test confirmed 18 HP after respawn, 20 while disabled, 18 on reactivation and 20 after eating a golden apple.
+
 ## Installation
 
 Use Minecraft 1.21.1, NeoForge 21.1.259 and Java 21. Install on both sides. On a dedicated server set `mediumcore=true` in server.properties. Check the rule with `/gamerule mediumcoreMode`. Configuration lives in config/mediumcore-common.toml.

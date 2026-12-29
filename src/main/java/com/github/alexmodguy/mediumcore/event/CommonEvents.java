@@ -45,13 +45,24 @@ public class CommonEvents {
     public void onEntityJoinLevel(EntityJoinLevelEvent event) {
         if (event.getEntity() instanceof Player player && !event.getLevel().isClientSide) {
             boolean mediumcore = GameRuleRegistry.isMediumCoreMode(event.getLevel().getGameRules());
-            if (mediumcore && player instanceof ServerPlayer) {
-                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer((ServerPlayer) player, new SyncMediumcoreGameRuleMessage(mediumcore));
-                CompoundTag tag = event.getEntity().getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-                double healthModifiedBy = tag.getDouble(HEALTH_MODIFIER_TAG);
-                updateHealth(player, healthModifiedBy);
+            if (player instanceof ServerPlayer serverPlayer) {
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(serverPlayer, new SyncMediumcoreGameRuleMessage(mediumcore));
+                applyRule(player, mediumcore);
             }
         }
+    }
+
+    public static void applyRule(Player player, boolean enabled) {
+        if (enabled) {
+            CompoundTag data = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+            updateHealth(player, data.getDouble(HEALTH_MODIFIER_TAG));
+            return;
+        }
+        // Keep the saved penalty for reactivation. Leave other mods' modifiers alone.
+        AttributeInstance health = player.getAttribute(Attributes.MAX_HEALTH);
+        health.removeModifier(INITIAL_HEALTH_MODIFIER_UUID);
+        health.removeModifier(HEALTH_MODIFIER_UUID);
+        player.setHealth(Math.min(player.getHealth(), player.getMaxHealth()));
     }
 
     @SubscribeEvent
@@ -92,7 +103,7 @@ public class CommonEvents {
         }
     }
 
-    private void updateHealth(Player player, double healthModifiedBy) {
+    private static void updateHealth(Player player, double healthModifiedBy) {
         AttributeInstance attribute = player.getAttribute(Attributes.MAX_HEALTH);
         attribute.removeModifier(INITIAL_HEALTH_MODIFIER_UUID);
         attribute.addPermanentModifier(new AttributeModifier(INITIAL_HEALTH_MODIFIER_UUID, Mediumcore.CONFIG.startingPlayerHealth.get() - 20F, AttributeModifier.Operation.ADD_VALUE));
