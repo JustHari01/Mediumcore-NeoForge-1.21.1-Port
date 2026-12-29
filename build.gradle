@@ -1,0 +1,24 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.gradle.userdev' version '7.0.192'
+}
+version = '1.0.0+1.21.1-neoforge-unofficial.1'
+group = 'com.github.alexmodguy.mediumcore'
+base { archivesName = 'Mediumcore' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+repositories { maven { url = 'https://api.modrinth.com/maven' }; mavenCentral() }
+dependencies {
+    implementation 'net.neoforged:neoforge:21.1.259'
+
+}
+runs {
+    configureEach {
+        workingDirectory project.layout.projectDirectory.dir('run').dir(name)
+        modSource project.sourceSets.main
+    }
+    client { }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
+jar { from('LICENSE','NOTICE.md') }
+minecraft { accessTransformers { file('src/main/resources/META-INF/accesstransformer.cfg') } }
+

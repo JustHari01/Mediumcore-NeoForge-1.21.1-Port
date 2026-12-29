@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.github.alexmodguy.mediumcore.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "target": "@env(DEFAULT)",
+  "mixins": [
+    "DedicatedServerPropertiesMixin"
+  ],
+  "client": [
+    "client.CreateWorldScreenMixin",
+    "client.SelectedGameModeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8"
+}

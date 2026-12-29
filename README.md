@@ -1,0 +1,19 @@
+# Mediumcore (UNOFFICIAL) for NeoForge 1.21.1
+
+A community port of [Alexâ€™s Mediumcore by Alexthe668](https://github.com/AlexModGuy/Mediumcore/tree/c999a0427033684827714dd64fe9d6e22dea35f8). The original author is independent of this port.
+
+Choose Mediumcore when creating a world. With default settings, death reduces maximum health by one heart, down to three hearts. Eating a golden apple or enchanted golden apple restores one lost heart, up to ten. Temporary absorption hearts are separate.
+
+## Installation
+
+Use Minecraft 1.21.1, NeoForge 21.1.259 and Java 21. Install on both sides. On a dedicated server set `mediumcore=true` in server.properties. Check the rule with `/gamerule mediumcoreMode`. Configuration lives in config/mediumcore-common.toml.
+
+## Alpha verification
+
+Build with Java 21 and `gradlew.bat jar`. This port updates game rule synchronization, health modifiers, HUD rendering, item tags and world creation for 1.21.1.
+
+The packaged JAR passed dedicated server startup, reload and simulated player checks. The development client created a Mediumcore world and showed ten hearts, nine after respawn and ten plus two absorption hearts after a golden apple. A remote multiplayer session remains untested.
+
+[Port source](https://github.com/JustHari01/Mediumcore-NeoForge-1.21.1-Port) - GPL-3.0-only per the [original listing](https://modrinth.com/mod/alexs-mediumcore). See NOTICE.md for the upstream metadata discrepancy and changes.
+
+AI tools assisted with porting, testing and documentation.
