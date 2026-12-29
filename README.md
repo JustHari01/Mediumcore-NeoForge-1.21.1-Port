@@ -1,6 +1,6 @@
 # Mediumcore (UNOFFICIAL) for NeoForge 1.21.1
 
-A community port of [Alexâ€™s Mediumcore by Alexthe668](https://github.com/AlexModGuy/Mediumcore/tree/c999a0427033684827714dd64fe9d6e22dea35f8). The original author is independent of this port.
+A community port of [Alex's Mediumcore by Alexthe668](https://github.com/AlexModGuy/Mediumcore/tree/c999a0427033684827714dd64fe9d6e22dea35f8). The original author is independent of this port.
 
 Choose Mediumcore when creating a world. With default settings, death reduces maximum health by one heart, down to three hearts. Eating a golden apple or enchanted golden apple restores one lost heart, up to ten. Temporary absorption hearts are separate.
 
