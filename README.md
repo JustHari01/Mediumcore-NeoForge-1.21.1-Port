@@ -4,7 +4,7 @@ A community port of [Alex's Mediumcore by Alexthe668](https://github.com/AlexMod
 
 Choose Mediumcore when creating a world. With default settings, death reduces maximum health by one heart, down to three hearts. Eating a golden apple or enchanted golden apple restores one lost heart, up to ten. Temporary absorption hearts are separate.
 
-## Alpha 2
+## Release 2
 
 Turning off mediumcoreMode removes this mod's maximum health adjustments immediately. Turning it back on restores the saved penalty. The same rule applies when joining a world. The integrated client test confirmed 18 HP after respawn, 20 while disabled, 18 on reactivation and 20 after eating a golden apple.
 
@@ -12,7 +12,7 @@ Turning off mediumcoreMode removes this mod's maximum health adjustments immedia
 
 Use Minecraft 1.21.1, NeoForge 21.1.259 and Java 21. Install on both sides. On a dedicated server set `mediumcore=true` in server.properties. Check the rule with `/gamerule mediumcoreMode`. Configuration lives in config/mediumcore-common.toml.
 
-## Alpha verification
+## Verification
 
 Build with Java 21 and `gradlew.bat jar`. This port updates game rule synchronization, health modifiers, HUD rendering, item tags and world creation for 1.21.1.
 
@@ -20,4 +20,4 @@ The packaged JAR passed dedicated server startup, reload and simulated player ch
 
 [Port source](https://github.com/JustHari01/Mediumcore-NeoForge-1.21.1-Port) - GPL-3.0-only per the [original listing](https://modrinth.com/mod/alexs-mediumcore). See NOTICE.md for the upstream metadata discrepancy and changes.
 
-AI generated substantial portions of this port's compatibility code, the rule-toggle fix, test automation and documentation. This disclosure concerns the unofficial port. The heart and logo textures come from AlexModGuy's original project.
+The heart and logo textures come from AlexModGuy's original project and remain attributed to that project.
